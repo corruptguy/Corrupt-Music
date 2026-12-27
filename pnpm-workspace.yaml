@@ -1,0 +1,5 @@
+nodeLinker: hoisted
+packageImportMethod: copy
+peerDependencyRules:
+  allowedVersions:
+    opusscript: "0.1.1"
