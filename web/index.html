@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <title>Corrupt Music</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 14v5m6-11v16m6-21v26m6-20v14m6-10v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Corrupt Music</div>
+      <nav aria-label="Pages" id="nav"></nav>
+      <div class="account"><span id="status"></span><button id="lang" type="button">ES</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="intro"><h1>Corrupt Music</h1><p id="notice" role="status">Connecting…</p></div>
+    <section class="toolbar" hidden>
+      <div>
+        <div class="picker"><select id="room" aria-label="Server"></select><span id="chevron"></span></div>
+        <div class="connection" id="channel"></div>
+      </div>
+      <button id="add" class="primary"></button>
+    </section>
+    <section id="view"></section>
+    <footer id="foot"></footer>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="confirm">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-info"></p>
+    <form method="dialog"><button id="cancel" value="cancel" autofocus></button><button id="end" value="stop"></button></form>
+  </dialog>
+</body>
+</html>

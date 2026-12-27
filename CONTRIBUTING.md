@@ -18,6 +18,15 @@ The test suite needs no Discord credentials. Audio tests generate temporary nois
 - `src/session.js` manages the voice connection and player lifecycle.
 - `src/panel.js` defines commands, buttons and embeds.
 - `src/bot.js` handles Discord interactions and access checks.
+- `src/rooms.js` manages server configuration and validates radio plugins.
+- `src/dashboard.js` serves the local operator API and static files in `web/`.
+- `src/preview.js` supplies two simulated servers for browser testing.
+
+Run `pnpm preview` and check the player at desktop and mobile widths. Change the radio mode and pause one room, then switch to the second room and verify it is unaffected. Check the Spanish layout and try searching the library. The browser demo contains no live audio.
+
+## Releases
+
+A maintainer prepares notes in `releases/vX.Y.Z.md`, updates the package version and runs the full suite. A push to main with the exact final commit subject `Release Corrupt Music vX.Y.Z` requests a matching GitHub release. The container workflow checks the subject against the package version and publishes the notes and source tag after the Docker test passes. Ordinary commits and pull requests never run the publishing job.
 
 Include a test for behavior changes and describe what a listener will notice in the pull request. For audio changes, include a short reproducible test using generated noise or your own permitted audio. Keep music, credentials, transcripts and server identifiers out of patches.
 

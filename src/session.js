@@ -9,10 +9,11 @@ import { mix, encode } from './mixer.js';
 import { panel, recap } from './panel.js';
 
 export class Session {
-  constructor(channel, host, library, arc, onEnd) {
+  constructor(channel, host, library, arc, onEnd, lang = 'en') {
     this.channel = channel;
     this.host = host;
     this.dj = new DJ(library, arc);
+    this.dj.lang = lang;
     this.onEnd = onEnd;
     this.id = randomUUID();
     this.abort = new AbortController();

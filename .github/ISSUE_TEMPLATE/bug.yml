@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible problem with the player, dashboard or setup
+body:
+  - type: markdown
+    attributes:
+      value: Remove bot tokens, operator links, server IDs, private filenames and usernames before posting.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      placeholder: v1.1.0, Windows, Node 24, silent preview
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Include what you expected and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Redacted error message
+      description: Include only the relevant line, never the private dashboard link.

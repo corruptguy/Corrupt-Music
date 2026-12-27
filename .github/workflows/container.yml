@@ -1,0 +1,42 @@
+name: Container and releases
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and run the test suite inside Docker
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker build -t corrupt-music:test .
+      - name: Check the non-root preview
+        run: |
+          docker run --name cm-test --detach --publish 127.0.0.1:8787:8787 corrupt-music:test node src/preview.js
+          trap 'docker logs cm-test; docker rm -f cm-test' EXIT
+          curl --retry 6 --retry-connrefused --fail --silent --show-error http://127.0.0.1:8787/api/catalog | jq -e '.demo and (.rooms | length == 2)'
+  release:
+    needs: container
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release Corrupt Music v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish the reviewed release notes and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(jq -r '.version' package.json)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git log -1 --format=%s)" = "Release Corrupt Music v$version"
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Corrupt Music v$version" --notes-file "releases/v$version.md"

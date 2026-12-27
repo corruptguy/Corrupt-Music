@@ -1,0 +1,15 @@
+*
+!package.json
+!pnpm-workspace.yaml
+!pnpm-lock.yaml
+!src/
+!src/*.js
+!test/
+!test/*.js
+!web/
+!web/*.js
+!web/*.html
+!web/*.css
+!web/*.svg
+!plugins/
+!plugins/orbit.json

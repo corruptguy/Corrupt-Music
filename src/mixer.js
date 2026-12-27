@@ -36,6 +36,7 @@ export async function* mix(dj, control, changed = () => {}) {
   async function next() {
     const track = dj.advance();
     if (!track) return;
+    control.frame = 0;
     changed();
     return { track, source: frames(track, control.signal), pos: 0 };
   }
@@ -86,6 +87,7 @@ export async function* mix(dj, control, changed = () => {}) {
         }
       }
       deck.pos++;
+      control.frame = deck.pos;
       yield blend(old, frame, oldGain, deck.track.gain * Math.sin(weight));
     }
   } finally {

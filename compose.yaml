@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DASHBOARD_PORT: "8787"
+      FFMPEG_PATH: ""
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./music:/app/music:ro
+      - ./plugins:/app/plugins:ro
+      - analysis:/app/.corrupt
+volumes:
+  analysis:

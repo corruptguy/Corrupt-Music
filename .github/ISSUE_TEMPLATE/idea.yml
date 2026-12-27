@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement for listeners or maintainers
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe a real listening session or maintenance task and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+    validations:
+      required: true

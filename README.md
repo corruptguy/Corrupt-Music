@@ -1,24 +1,20 @@
 # Corrupt Music
 
-**A self-hosted Discord DJ that lets the room shape the next track.** Pick an energy curve, take turns requesting music, and vote to lift the energy or bring it down. Corrupt Music plays a local collection in one Discord server.
+**A self-hosted Discord DJ that lets the room shape the next track.** Pick an energy curve, take turns requesting music, and vote to lift the energy or bring it down. Run independent sessions across Discord servers from one local collection.
 
-```text
-CORRUPT MUSIC  //  LIVE
-Static Bloom                      BUILD
+[Setup](#run-your-own-bot) · [Docker and server settings](docs/hosting.md) · [Radio plugins](docs/plugins.md) · [Español](docs/es.md) · [Releases](https://github.com/corruptguy/Corrupt-Music/releases)
 
-Energy       Room votes     Skip
-24 → 65      2              0 / 2
+![Corrupt Music player showing a fictional set, radio curve and queue](docs/dashboard.png)
 
-Likely next   Surface Tension · Radio
-[ ↓ Mellow ]  [ Stay on curve ]  [ ↑ Lift ]
-[ Pause ]  [ Vote skip ]  [ Queue ]  [ End set ]
-```
+## Try the player in a minute
 
-Try the scheduling demo with just Node.js. It uses fictional track titles and prints an eight-track set with listener votes and requests.
+Install [Node.js](https://nodejs.org/) 24.17+ and run this from the repository root. The preview needs no Discord account, token, music files or package installation.
 
 ```sh
-node src/demo.js
+node src/preview.js
 ```
+
+Open [the local preview](http://127.0.0.1:8787/), switch between the two demo servers and try adding a track from the library. The preview runs the real scheduler with fictional tracks and a silent clock. Close it with Ctrl+C before starting the live dashboard on the same port. For an eight-track terminal simulation, run `node src/demo.js`.
 
 ## How the room picks the music
 
@@ -29,6 +25,7 @@ node src/demo.js
 | Build | ▂▃▅▆█▆▅▃ | Start low, rise to a peak, then cool down |
 | Late | ▄▃▃▃▄▃▂▂ | Keep things mellow |
 | Rush | ▆▇█▇▆▇█▇ | Stay near the top |
+| Orbit | ▃▅▇▅▃▅▇▅ | Two peaks from the included JSON plugin |
 
 **Vote once per track.** Change your vote any time before the transition. If the next target is 35 and everyone presses **Lift**, the target rises to 65. A split vote cancels out. Half the previous adjustment carries into the following pick. Votes from listeners who leave are dropped.
 
@@ -37,6 +34,8 @@ node src/demo.js
 **Hear the transition.** The player adjusts gain from estimated loudness and crossfades for up to 2.4 seconds using equal-power curves. The incoming track takes over the controls as the fade starts. The recap shows the energy history, votes, skips and last ten tracks.
 
 ## Run your own bot
+
+For Docker, skip step 1. Follow steps 2 and 3 to prepare your bot and music, then use [the Compose guide](docs/hosting.md#docker-compose) in place of `pnpm start`.
 
 ### 1. Install
 
@@ -81,6 +80,13 @@ pnpm start
 ```
 
 Wait for the ready message. Join a regular voice channel and type **`/radio mode:build`** in a text channel. Press **Lift** or **Mellow** and watch the predicted pick change. Use **`/play`** to search your library.
+
+## Dashboard and server settings
+
+- **Live player** — set `DASHBOARD_PORT=8787` in `.env` and restart. Open the private URL printed by the bot. Anyone with that URL and access to the local port can control every configured server. Keep it out of screenshots and issue reports.
+- **Multiple servers** — install the bot in each server and set `GUILD_IDS` to a comma-separated list of IDs. Each has its own host, queue, votes and recap. All share the same searchable music library.
+- **Languages** — set `BOT_LANGUAGE=es` for Spanish or `en` for English. The web player has its own language switch.
+- **Custom radio** — add a [JSON plugin](docs/plugins.md) and restart to register it in both the player and `/radio`.
 
 ## Controls
 
